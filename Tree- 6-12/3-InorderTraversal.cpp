@@ -1,0 +1,41 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+
+struct Node{
+
+  int data;
+  struct Node *left;
+  struct Node *right;
+
+  Node(int val){
+    data = val;
+    left = nullptr;
+    right = nullptr;
+  }
+
+};
+
+void inorder(Node *root){
+
+  if(root == nullptr)
+    return;
+
+  inorder(root ->  left);
+  cout<< root -> data;
+  inorder(root -> right);
+}
+
+int main(){
+
+  Node* root = new Node(0);
+  root -> left = new Node(1);
+  root -> right = new Node(2);
+  root -> left -> left = new Node(3);
+  root -> left -> right = new Node(4);
+
+  cout << "Inorder Traversal: ";
+    inorder(root);
+
+}
